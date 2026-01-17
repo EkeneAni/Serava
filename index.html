@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SERAVA - Learn Basic Tech Skills</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SERAVA</h1>
+            <p class="subtitle">Learn basic tech skills at your own pace</p>
+        </header>
+
+        <main id="main-content">
+            <!-- Home Screen -->
+            <section id="home-screen" class="screen active">
+                <div class="welcome-section">
+                    <h2>Welcome! What do you need help with today?</h2>
+                    <p class="intro-text">Click on a topic below to get started. Don't worry - we'll guide you step by step!</p>
+                </div>
+
+                <div class="help-categories">
+                    <button class="help-button" data-category="computer-basics">
+                        <span class="icon">💻</span>
+                        <span class="button-text">Computer Basics</span>
+                        <span class="button-desc">Learn how to use your computer</span>
+                    </button>
+
+                    <button class="help-button" data-category="internet">
+                        <span class="icon">🌐</span>
+                        <span class="button-text">Internet & Browsing</span>
+                        <span class="button-desc">Navigate the web safely</span>
+                    </button>
+
+                    <button class="help-button" data-category="email">
+                        <span class="icon">📧</span>
+                        <span class="button-text">Email</span>
+                        <span class="button-desc">Send and manage emails</span>
+                    </button>
+
+                    <button class="help-button" data-category="files">
+                        <span class="icon">📁</span>
+                        <span class="button-text">Files & Folders</span>
+                        <span class="button-desc">Organize your documents</span>
+                    </button>
+
+                    <button class="help-button" data-category="security">
+                        <span class="icon">🔒</span>
+                        <span class="button-text">Online Safety</span>
+                        <span class="button-desc">Stay safe on the internet</span>
+                    </button>
+
+                    <button class="help-button" data-category="troubleshooting">
+                        <span class="icon">🔧</span>
+                        <span class="button-text">Troubleshooting</span>
+                        <span class="button-desc">Fix common problems</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Question Screen -->
+            <section id="question-screen" class="screen">
+                <button class="back-button" id="back-button">
+                    <span>←</span> Back to Home
+                </button>
+
+                <div class="question-section">
+                    <h2 id="category-title"></h2>
+                    <p class="category-description" id="category-description"></p>
+
+                    <div class="common-questions">
+                        <h3>Common Questions</h3>
+                        <div id="questions-list" class="questions-list"></div>
+                    </div>
+
+                    <div class="ask-custom-question">
+                        <h3>Have a different question?</h3>
+                        <textarea 
+                            id="custom-question" 
+                            placeholder="Type your question here... (e.g., How do I create a new folder?)"
+                            rows="4"
+                        ></textarea>
+                        <button class="submit-button" id="submit-question">Get Help</button>
+                    </div>
+
+                    <div id="answer-section" class="answer-section hidden">
+                        <h3>Here's Your Answer:</h3>
+                        <div id="answer-content" class="answer-content"></div>
+                    </div>
+
+                    <!-- Interactive Tutorial Section -->
+                    <div id="tutorial-section" class="tutorial-section hidden">
+                        <h3>Interactive Tutorial</h3>
+                        <div class="tutorial-progress">
+                            <div class="progress-bar">
+                                <div id="progress-fill" class="progress-fill"></div>
+                            </div>
+                            <span id="progress-text">Step 1 of 5</span>
+                        </div>
+                        <div id="tutorial-content" class="tutorial-content"></div>
+                        <div class="tutorial-controls">
+                            <button id="prev-step" class="tutorial-button" disabled>← Previous</button>
+                            <button id="next-step" class="tutorial-button primary">Next →</button>
+                            <button id="finish-tutorial" class="tutorial-button primary hidden">Finish</button>
+                        </div>
+                    </div>
+
+                    <!-- Practice Exercises Section -->
+                    <div id="practice-section" class="practice-section hidden">
+                        <h3>Practice Exercise</h3>
+                        <div id="practice-content" class="practice-content"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Made with ❤️ to help you learn tech skills</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
