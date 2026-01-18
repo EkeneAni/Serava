@@ -548,10 +548,13 @@ const categoryData = {
 
 // Initialize the app
 document.addEventListener('DOMContentLoaded', function() {
-    const helpButtons = document.querySelectorAll('.help-button');
-    const backButton = document.getElementById('back-button');
-    const homeScreen = document.getElementById('home-screen');
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const mainScreen = document.getElementById('main-screen');
     const questionScreen = document.getElementById('question-screen');
+    const getStartedBtn = document.getElementById('get-started-btn');
+    const categoryCards = document.querySelectorAll('.category-card');
+    const backButton = document.getElementById('back-button');
+    const navItems = document.querySelectorAll('.nav-item');
     const categoryTitle = document.getElementById('category-title');
     const categoryDescription = document.getElementById('category-description');
     const questionsList = document.getElementById('questions-list');
@@ -573,18 +576,66 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentTutorial = null;
     let currentStep = 0;
 
-    // Handle category button clicks
-    helpButtons.forEach(button => {
-        button.addEventListener('click', function() {
+    // Handle Get Started button
+    if (getStartedBtn) {
+        getStartedBtn.addEventListener('click', function() {
+            showScreen('main-screen');
+        });
+    }
+
+    // Handle category card clicks
+    categoryCards.forEach(card => {
+        card.addEventListener('click', function() {
             const category = this.getAttribute('data-category');
             showQuestionScreen(category);
         });
     });
 
-    // Handle back button
-    backButton.addEventListener('click', function() {
-        showHomeScreen();
+    // Handle feature card clicks
+    const featureCards = document.querySelectorAll('.feature-card.clickable');
+    featureCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const action = this.getAttribute('data-action');
+            handleFeatureAction(action);
+        });
     });
+
+    // Handle navigation items
+    navItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            const nav = this.getAttribute('data-nav');
+            
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+            // Add active class to clicked item
+            this.classList.add('active');
+            
+            if (nav === 'home') {
+                if (welcomeScreen.classList.contains('active')) {
+                    // Already on welcome screen
+                } else {
+                    showScreen('main-screen');
+                }
+            } else if (nav === 'search') {
+                // Could add search functionality here
+                alert('Search feature coming soon!');
+            } else if (nav === 'settings') {
+                alert('Settings feature coming soon!');
+            } else if (nav === 'profile') {
+                alert('Profile feature coming soon!');
+            } else if (nav === 'notifications') {
+                alert('You have 5 new notifications!');
+            }
+        });
+    });
+
+    // Handle back button
+    if (backButton) {
+        backButton.addEventListener('click', function() {
+            showHomeScreen();
+        });
+    }
 
     // Handle tutorial navigation
     nextStepButton.addEventListener('click', nextTutorialStep);
@@ -649,22 +700,336 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         // Switch screens
-        homeScreen.classList.remove('active');
-        questionScreen.classList.add('active');
+        showScreen('question-screen');
         
         // Scroll to top
         window.scrollTo(0, 0);
     }
 
-    function showHomeScreen() {
-        homeScreen.classList.add('active');
-        questionScreen.classList.remove('active');
-        answerSection.classList.add('hidden');
-        hideTutorial();
-        hidePractice();
-        currentCategory = null;
+    function showScreen(screenId) {
+        // Hide all screens
+        document.querySelectorAll('.screen').forEach(screen => {
+            screen.classList.remove('active');
+        });
+        
+        // Show the requested screen
+        const screen = document.getElementById(screenId);
+        if (screen) {
+            screen.classList.add('active');
+        }
+        
+        // If going back to main screen, reset state
+        if (screenId === 'main-screen') {
+            answerSection.classList.add('hidden');
+            hideTutorial();
+            hidePractice();
+            currentCategory = null;
+        }
+        
         window.scrollTo(0, 0);
     }
+
+    function showHomeScreen() {
+        showScreen('main-screen');
+    }
+
+    function handleFeatureAction(action) {
+        switch(action) {
+            case 'profile':
+                showProfileSetup();
+                break;
+            case 'lessons':
+                showLessonsExplorer();
+                break;
+            case 'start-learning':
+                showStartLearning();
+                break;
+            case 'interface-info':
+                showFeatureInfo('Simple Interface', 
+                    'Our interface is designed with simplicity in mind. Every element is carefully placed to make learning technology as easy as possible. No confusing menus or hidden features - everything you need is right at your fingertips!',
+                    '✓');
+                break;
+            case 'tutorials-info':
+                showFeatureInfo('Interactive Tutorials', 
+                    'Learn by doing! Our interactive tutorials guide you step-by-step through real tasks. Practice clicking, typing, and navigating just like you would in real applications. Hands-on learning makes everything stick better!',
+                    '▶️');
+                break;
+            case 'progress-info':
+                showFeatureInfo('Progress Tracking', 
+                    'See how far you\'ve come! Track your learning progress, see which topics you\'ve mastered, and get reminders to continue your journey. Learning technology is a journey, and we help you stay on track!',
+                    '☑️');
+                break;
+        }
+    }
+
+    function showProfileSetup() {
+        const modal = createModal(
+            'Create Your Profile',
+            `
+                <div style="text-align: center; padding: 20px 0;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">👤</div>
+                    <h3 style="color: #2196f3; margin-bottom: 15px;">Welcome to Serava!</h3>
+                    <p style="color: #666; margin-bottom: 25px; line-height: 1.6;">
+                        Setting up your profile helps us personalize your learning experience. 
+                        Don't worry - this is quick and easy!
+                    </p>
+                    <div style="background: #e3f2fd; border-radius: 10px; padding: 20px; margin: 20px 0; text-align: left;">
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; font-weight: 600; color: #1976d2; margin-bottom: 5px;">Your Name</label>
+                            <input type="text" id="profile-name" placeholder="Enter your name" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; font-weight: 600; color: #1976d2; margin-bottom: 5px;">Tech Experience Level</label>
+                            <select id="profile-level" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem;">
+                                <option>Beginner - Just starting out</option>
+                                <option>Some experience - Know the basics</option>
+                                <option>Comfortable - Want to learn more</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; font-weight: 600; color: #1976d2; margin-bottom: 5px;">What do you want to learn?</label>
+                            <textarea id="profile-goals" placeholder="e.g., Email, Internet browsing, File management..." rows="3" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; resize: vertical;"></textarea>
+                        </div>
+                    </div>
+                    <button onclick="saveProfile()" style="background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%); color: white; border: none; border-radius: 25px; padding: 12px 30px; font-size: 1rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);">
+                        Save Profile
+                    </button>
+                </div>
+            `
+        );
+    }
+
+    function showLessonsExplorer() {
+        const modal = createModal(
+            'Explore Lessons',
+            `
+                <div style="text-align: center; padding: 20px 0;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">📚</div>
+                    <h3 style="color: #2196f3; margin-bottom: 15px;">Browse Our Courses</h3>
+                    <p style="color: #666; margin-bottom: 25px; line-height: 1.6;">
+                        Choose a topic below to start learning. Each course is designed to be easy to follow and practical!
+                    </p>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 20px 0;">
+                        <div onclick="selectLesson('computer-basics')" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 12px rgba(33, 150, 243, 0.4)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'" style="background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%); color: white; padding: 20px; border-radius: 12px; cursor: pointer; transition: all 0.2s;">
+                            <div style="font-size: 2.5rem; margin-bottom: 10px;">💻</div>
+                            <div style="font-weight: 600;">Computer Basics</div>
+                        </div>
+                        <div onclick="selectLesson('internet')" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 12px rgba(33, 150, 243, 0.4)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'" style="background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%); color: white; padding: 20px; border-radius: 12px; cursor: pointer; transition: all 0.2s;">
+                            <div style="font-size: 2.5rem; margin-bottom: 10px;">🌐</div>
+                            <div style="font-weight: 600;">Internet & Browsing</div>
+                        </div>
+                        <div onclick="selectLesson('email')" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 12px rgba(33, 150, 243, 0.4)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'" style="background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%); color: white; padding: 20px; border-radius: 12px; cursor: pointer; transition: all 0.2s;">
+                            <div style="font-size: 2.5rem; margin-bottom: 10px;">📧</div>
+                            <div style="font-weight: 600;">Email</div>
+                        </div>
+                        <div onclick="selectLesson('files')" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 12px rgba(33, 150, 243, 0.4)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'" style="background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%); color: white; padding: 20px; border-radius: 12px; cursor: pointer; transition: all 0.2s;">
+                            <div style="font-size: 2.5rem; margin-bottom: 10px;">📁</div>
+                            <div style="font-weight: 600;">Files & Folders</div>
+                        </div>
+                        <div onclick="selectLesson('security')" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 12px rgba(33, 150, 243, 0.4)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'" style="background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%); color: white; padding: 20px; border-radius: 12px; cursor: pointer; transition: all 0.2s;">
+                            <div style="font-size: 2.5rem; margin-bottom: 10px;">🔒</div>
+                            <div style="font-weight: 600;">Online Safety</div>
+                        </div>
+                        <div onclick="selectLesson('troubleshooting')" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 4px 12px rgba(33, 150, 243, 0.4)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'" style="background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%); color: white; padding: 20px; border-radius: 12px; cursor: pointer; transition: all 0.2s;">
+                            <div style="font-size: 2.5rem; margin-bottom: 10px;">🔧</div>
+                            <div style="font-weight: 600;">Troubleshooting</div>
+                        </div>
+                    </div>
+                </div>
+            `
+        );
+    }
+
+    function showStartLearning() {
+        const modal = createModal(
+            'Start Learning',
+            `
+                <div style="text-align: center; padding: 20px 0;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">▶️</div>
+                    <h3 style="color: #2196f3; margin-bottom: 15px;">Ready to Begin?</h3>
+                    <p style="color: #666; margin-bottom: 25px; line-height: 1.6;">
+                        Great! Let's start your technology learning journey. Here are some recommended starting points:
+                    </p>
+                    <div style="background: #e3f2fd; border-radius: 10px; padding: 20px; margin: 20px 0; text-align: left;">
+                        <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #bbdefb;">
+                            <div style="font-weight: 600; color: #1976d2; margin-bottom: 5px;">🎯 Recommended First Steps:</div>
+                            <ul style="color: #666; margin-left: 20px; line-height: 1.8;">
+                                <li>Start with "Computer Basics" to learn the fundamentals</li>
+                                <li>Then try "Internet & Browsing" to explore the web</li>
+                                <li>Learn "Email" to communicate online</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600; color: #1976d2; margin-bottom: 10px;">💡 Tips for Success:</div>
+                            <ul style="color: #666; margin-left: 20px; line-height: 1.8;">
+                                <li>Take your time - there's no rush!</li>
+                                <li>Practice what you learn</li>
+                                <li>Don't be afraid to ask questions</li>
+                                <li>Review topics you've learned</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="startFirstLesson()" style="background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%); color: white; border: none; border-radius: 25px; padding: 12px 30px; font-size: 1rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3); margin-top: 10px;">
+                        Start with Computer Basics
+                    </button>
+                </div>
+            `
+        );
+    }
+
+    function showFeatureInfo(title, description, icon) {
+        const modal = createModal(
+            title,
+            `
+                <div style="text-align: center; padding: 20px 0;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">${icon}</div>
+                    <h3 style="color: #2196f3; margin-bottom: 15px;">${title}</h3>
+                    <p style="color: #666; line-height: 1.8; text-align: left; background: #e3f2fd; padding: 20px; border-radius: 10px;">
+                        ${description}
+                    </p>
+                </div>
+            `
+        );
+    }
+
+    function createModal(title, content) {
+        // Remove existing modal if any
+        const existingModal = document.getElementById('feature-modal');
+        if (existingModal) {
+            existingModal.remove();
+        }
+
+        // Create modal overlay
+        const modal = document.createElement('div');
+        modal.id = 'feature-modal';
+        modal.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            animation: fadeIn 0.3s ease;
+        `;
+
+        // Create modal content
+        const modalContent = document.createElement('div');
+        modalContent.style.cssText = `
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: slideUp 0.3s ease;
+        `;
+
+        // Add close button
+        const closeBtn = document.createElement('button');
+        closeBtn.innerHTML = '×';
+        closeBtn.style.cssText = `
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #f5f5f5;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        `;
+        closeBtn.onmouseover = () => closeBtn.style.background = '#e0e0e0';
+        closeBtn.onmouseout = () => closeBtn.style.background = '#f5f5f5';
+        closeBtn.onclick = () => modal.remove();
+
+        // Add title
+        const titleEl = document.createElement('h2');
+        titleEl.textContent = title;
+        titleEl.style.cssText = `
+            color: #2196f3;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            text-align: center;
+        `;
+
+        // Add content
+        modalContent.appendChild(closeBtn);
+        modalContent.appendChild(titleEl);
+        modalContent.innerHTML += content;
+        modal.appendChild(modalContent);
+
+        // Close on overlay click
+        modal.onclick = (e) => {
+            if (e.target === modal) {
+                modal.remove();
+            }
+        };
+
+        document.body.appendChild(modal);
+
+        // Add animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            @keyframes slideUp {
+                from { transform: translateY(30px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    // Global functions for onclick handlers
+    window.saveProfile = function() {
+        const name = document.getElementById('profile-name')?.value || 'User';
+        const level = document.getElementById('profile-level')?.value || 'Beginner';
+        const goals = document.getElementById('profile-goals')?.value || '';
+        
+        localStorage.setItem('serava_profile', JSON.stringify({
+            name: name,
+            level: level,
+            goals: goals,
+            created: new Date().toISOString()
+        }));
+
+        const modal = document.getElementById('feature-modal');
+        if (modal) {
+            modal.remove();
+        }
+
+        alert(`Welcome, ${name}! Your profile has been saved. 🎉`);
+    };
+
+    window.selectLesson = function(category) {
+        const modal = document.getElementById('feature-modal');
+        if (modal) {
+            modal.remove();
+        }
+        showQuestionScreen(category);
+    };
+
+    window.startFirstLesson = function() {
+        const modal = document.getElementById('feature-modal');
+        if (modal) {
+            modal.remove();
+        }
+        showQuestionScreen('computer-basics');
+    };
 
     function showAnswer(answer) {
         answerContent.innerHTML = answer;

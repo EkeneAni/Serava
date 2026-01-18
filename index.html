@@ -3,122 +3,245 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SERAVA - Learn Basic Tech Skills</title>
+    <title>SERAVA - Learn Technology Simply</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>SERAVA</h1>
-            <p class="subtitle">Learn basic tech skills at your own pace</p>
-        </header>
-
-        <main id="main-content">
-            <!-- Home Screen -->
-            <section id="home-screen" class="screen active">
-                <div class="welcome-section">
-                    <h2>Welcome! What do you need help with today?</h2>
-                    <p class="intro-text">Click on a topic below to get started. Don't worry - we'll guide you step by step!</p>
+    <div class="app-container">
+        <!-- Welcome Screen -->
+        <section id="welcome-screen" class="screen active">
+            <div class="welcome-content">
+                <div class="logo-container">
+                    <div class="logo">S</div>
                 </div>
-
-                <div class="help-categories">
-                    <button class="help-button" data-category="computer-basics">
-                        <span class="icon">💻</span>
-                        <span class="button-text">Computer Basics</span>
-                        <span class="button-desc">Learn how to use your computer</span>
-                    </button>
-
-                    <button class="help-button" data-category="internet">
-                        <span class="icon">🌐</span>
-                        <span class="button-text">Internet & Browsing</span>
-                        <span class="button-desc">Navigate the web safely</span>
-                    </button>
-
-                    <button class="help-button" data-category="email">
-                        <span class="icon">📧</span>
-                        <span class="button-text">Email</span>
-                        <span class="button-desc">Send and manage emails</span>
-                    </button>
-
-                    <button class="help-button" data-category="files">
-                        <span class="icon">📁</span>
-                        <span class="button-text">Files & Folders</span>
-                        <span class="button-desc">Organize your documents</span>
-                    </button>
-
-                    <button class="help-button" data-category="security">
-                        <span class="icon">🔒</span>
-                        <span class="button-text">Online Safety</span>
-                        <span class="button-desc">Stay safe on the internet</span>
-                    </button>
-
-                    <button class="help-button" data-category="troubleshooting">
-                        <span class="icon">🔧</span>
-                        <span class="button-text">Troubleshooting</span>
-                        <span class="button-desc">Fix common problems</span>
-                    </button>
+                <h1 class="app-title">Serava</h1>
+                <p class="tagline">Learn Technology Simply</p>
+                
+                <div class="welcome-text">
+                    <h2>Welcome to Serava</h2>
+                    <p>Your guide to understanding technology with ease. Start your journey today!</p>
                 </div>
-            </section>
-
-            <!-- Question Screen -->
-            <section id="question-screen" class="screen">
-                <button class="back-button" id="back-button">
-                    <span>←</span> Back to Home
+                
+                <button class="get-started-button" id="get-started-btn">
+                    <span class="button-icon">○</span>
+                    <span>Get Started</span>
                 </button>
+            </div>
+            
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item active" data-nav="home">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Home</span>
+                </a>
+                <a href="#" class="nav-item" data-nav="search">
+                    <span class="nav-icon">🔍</span>
+                    <span class="nav-label">Search</span>
+                </a>
+                <a href="#" class="nav-item" data-nav="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </a>
+                <a href="#" class="nav-item" data-nav="profile">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">Profile</span>
+                </a>
+            </nav>
+        </section>
 
-                <div class="question-section">
-                    <h2 id="category-title"></h2>
-                    <p class="category-description" id="category-description"></p>
-
-                    <div class="common-questions">
-                        <h3>Common Questions</h3>
-                        <div id="questions-list" class="questions-list"></div>
+        <!-- Main Home Screen -->
+        <section id="main-screen" class="screen">
+            <header class="main-header">
+                <div class="header-content">
+                    <div class="logo-container-small">
+                        <div class="logo-small">S</div>
                     </div>
-
-                    <div class="ask-custom-question">
-                        <h3>Have a different question?</h3>
-                        <textarea 
-                            id="custom-question" 
-                            placeholder="Type your question here... (e.g., How do I create a new folder?)"
-                            rows="4"
-                        ></textarea>
-                        <button class="submit-button" id="submit-question">Get Help</button>
-                    </div>
-
-                    <div id="answer-section" class="answer-section hidden">
-                        <h3>Here's Your Answer:</h3>
-                        <div id="answer-content" class="answer-content"></div>
-                    </div>
-
-                    <!-- Interactive Tutorial Section -->
-                    <div id="tutorial-section" class="tutorial-section hidden">
-                        <h3>Interactive Tutorial</h3>
-                        <div class="tutorial-progress">
-                            <div class="progress-bar">
-                                <div id="progress-fill" class="progress-fill"></div>
-                            </div>
-                            <span id="progress-text">Step 1 of 5</span>
-                        </div>
-                        <div id="tutorial-content" class="tutorial-content"></div>
-                        <div class="tutorial-controls">
-                            <button id="prev-step" class="tutorial-button" disabled>← Previous</button>
-                            <button id="next-step" class="tutorial-button primary">Next →</button>
-                            <button id="finish-tutorial" class="tutorial-button primary hidden">Finish</button>
-                        </div>
-                    </div>
-
-                    <!-- Practice Exercises Section -->
-                    <div id="practice-section" class="practice-section hidden">
-                        <h3>Practice Exercise</h3>
-                        <div id="practice-content" class="practice-content"></div>
+                    <div class="header-text">
+                        <h1>Serava</h1>
+                        <p class="tagline-small">Learn Technology with Ease</p>
                     </div>
                 </div>
-            </section>
-        </main>
+            </header>
 
-        <footer>
-            <p>Made with ❤️ to help you learn tech skills</p>
-        </footer>
+            <main class="main-content">
+                <div class="content-sections">
+                    <div class="section-left">
+                        <h3>Getting Started</h3>
+                        <div class="feature-card clickable" data-action="profile">
+                            <div class="feature-icon">👤</div>
+                            <div class="feature-content">
+                                <h4>Create Your Profile</h4>
+                                <p>Set up your account in minutes</p>
+                            </div>
+                        </div>
+                        <div class="feature-card clickable" data-action="lessons">
+                            <div class="feature-icon">📚</div>
+                            <div class="feature-content">
+                                <h4>Explore Lessons</h4>
+                                <p>Browse our easy-to-follow courses</p>
+                            </div>
+                        </div>
+                        <div class="feature-card clickable" data-action="start-learning">
+                            <div class="feature-icon">▶️</div>
+                            <div class="feature-content">
+                                <h4>Start Learning</h4>
+                                <p>Begin your technology journey today</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-right">
+                        <h3>Features</h3>
+                        <div class="feature-card clickable" data-action="interface-info">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-content">
+                                <h4>Simple Interface</h4>
+                                <p>Easy-to-use design for everyone</p>
+                            </div>
+                        </div>
+                        <div class="feature-card clickable" data-action="tutorials-info">
+                            <div class="feature-icon">▶️</div>
+                            <div class="feature-content">
+                                <h4>Interactive Tutorials</h4>
+                                <p>Learn by doing with hands-on practice</p>
+                            </div>
+                        </div>
+                        <div class="feature-card clickable" data-action="progress-info">
+                            <div class="feature-icon">☑️</div>
+                            <div class="feature-content">
+                                <h4>Progress Tracking</h4>
+                                <p>Monitor your learning journey</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="categories-section">
+                    <h3>What do you need help with?</h3>
+                    <div class="categories-grid">
+                        <button class="category-card" data-category="computer-basics">
+                            <div class="category-icon">💻</div>
+                            <div class="category-text">Computer Basics</div>
+                        </button>
+                        <button class="category-card" data-category="internet">
+                            <div class="category-icon">🌐</div>
+                            <div class="category-text">Internet & Browsing</div>
+                        </button>
+                        <button class="category-card" data-category="email">
+                            <div class="category-icon">📧</div>
+                            <div class="category-text">Email</div>
+                        </button>
+                        <button class="category-card" data-category="files">
+                            <div class="category-icon">📁</div>
+                            <div class="category-text">Files & Folders</div>
+                        </button>
+                        <button class="category-card" data-category="security">
+                            <div class="category-icon">🔒</div>
+                            <div class="category-text">Online Safety</div>
+                        </button>
+                        <button class="category-card" data-category="troubleshooting">
+                            <div class="category-icon">🔧</div>
+                            <div class="category-text">Troubleshooting</div>
+                        </button>
+                    </div>
+                </div>
+            </main>
+
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item active" data-nav="home">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Home</span>
+                </a>
+                <a href="#" class="nav-item" data-nav="search">
+                    <span class="nav-icon">🔍</span>
+                    <span class="nav-label">Search</span>
+                </a>
+                <a href="#" class="nav-item" data-nav="notifications">
+                    <span class="nav-icon">🔔</span>
+                    <span class="nav-badge">5</span>
+                    <span class="nav-label">Notifications</span>
+                </a>
+                <a href="#" class="nav-item" data-nav="profile">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">Profile</span>
+                </a>
+            </nav>
+        </section>
+
+        <!-- Question Screen -->
+        <section id="question-screen" class="screen">
+            <header class="question-header">
+                <button class="back-button" id="back-button">
+                    <span>←</span> Back
+                </button>
+            </header>
+
+            <div class="question-section">
+                <h2 id="category-title"></h2>
+                <p class="category-description" id="category-description"></p>
+
+                <div class="common-questions">
+                    <h3>Common Questions</h3>
+                    <div id="questions-list" class="questions-list"></div>
+                </div>
+
+                <div class="ask-custom-question">
+                    <h3>Have a different question?</h3>
+                    <textarea 
+                        id="custom-question" 
+                        placeholder="Type your question here... (e.g., How do I create a new folder?)"
+                        rows="4"
+                    ></textarea>
+                    <button class="submit-button" id="submit-question">Get Help</button>
+                </div>
+
+                <div id="answer-section" class="answer-section hidden">
+                    <h3>Here's Your Answer:</h3>
+                    <div id="answer-content" class="answer-content"></div>
+                </div>
+
+                <!-- Interactive Tutorial Section -->
+                <div id="tutorial-section" class="tutorial-section hidden">
+                    <h3>Interactive Tutorial</h3>
+                    <div class="tutorial-progress">
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                        <span id="progress-text">Step 1 of 5</span>
+                    </div>
+                    <div id="tutorial-content" class="tutorial-content"></div>
+                    <div class="tutorial-controls">
+                        <button id="prev-step" class="tutorial-button" disabled>← Previous</button>
+                        <button id="next-step" class="tutorial-button primary">Next →</button>
+                        <button id="finish-tutorial" class="tutorial-button primary hidden">Finish</button>
+                    </div>
+                </div>
+
+                <!-- Practice Exercises Section -->
+                <div id="practice-section" class="practice-section hidden">
+                    <h3>Practice Exercise</h3>
+                    <div id="practice-content" class="practice-content"></div>
+                </div>
+            </div>
+
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item" data-nav="home">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Home</span>
+                </a>
+                <a href="#" class="nav-item" data-nav="search">
+                    <span class="nav-icon">🔍</span>
+                    <span class="nav-label">Search</span>
+                </a>
+                <a href="#" class="nav-item" data-nav="notifications">
+                    <span class="nav-icon">🔔</span>
+                    <span class="nav-label">Notifications</span>
+                </a>
+                <a href="#" class="nav-item" data-nav="profile">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">Profile</span>
+                </a>
+            </nav>
+        </section>
     </div>
 
     <script src="script.js"></script>
